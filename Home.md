@@ -23,7 +23,10 @@
 
 - **Issues**:每项功能、修复或待办一个 Issue。标签 `历史回填` 表示依据 git 历史补建的已完成事项。
 - **里程碑**:M1–M7 为已完成阶段,M8 为当前阶段。
-- **Project**:[「CW 开发与发布」](https://github.com/users/lsgoodlionel/projects/2)看板,Status 为 待办 / 开发中 / 验收中 / 完成,另有「阶段」「优先级」字段。
+- **Project**:[「CW 开发与发布」](https://github.com/users/lsgoodlionel/projects/2),Status 为 待办 / 开发中 / 验收中 / 完成,另有「阶段」「优先级」字段。两个视图:
+  - [执行看板](https://github.com/users/lsgoodlionel/projects/2/views/2):按 Status 分列,只显示近 14 天有变动、且非「历史回填」的事项,用于跟踪正在推进的工作。
+  - [全部事项](https://github.com/users/lsgoodlionel/projects/2/views/1):全部 Issue 与 PR 的表格,含里程碑与更新时间。
+  - 状态同步(GitHub Actions `project-sync.yml`,使用仓库密钥 `PROJECT_TOKEN`):Issue 新建 → 待办(按 P0/P1/P2 标签填优先级);指派 / 重新打开 → 开发中;PR 新建 → PR 与其 `Closes` 的 Issue 设为验收中(草稿为开发中);PR 合并、Issue 关闭 → 完成;PR 未合并即关闭 → 从看板归档,关联 Issue 退回开发中。也可在 Actions 中手动运行并指定编号重新同步。规则与令牌配置见 `docs/DEVELOPMENT.md`。
 
 ## 相关仓库
 
